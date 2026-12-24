@@ -4,6 +4,10 @@ Les versions anciennes n'ont pas de date : elles viennent du journal tenu jusqu'
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil.
 
+## 15.39 — 24 décembre 2026
+
+- Nouveauté : le texte de la sauvegarde ne parle plus que de tes commandes : le catalogue, lui, est commun à l'équipe.
+
 ## 15.38 — 24 décembre 2026
 
 - Nouveauté : la surface à isoler accepte l'apostrophe des milliers : 1'250 ou 1'250,5, même dans un calcul.

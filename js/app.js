@@ -1573,7 +1573,7 @@ const GUIDE = [
   ["Bienvenue dans Strate", `<p>Strate trouve <b>quelles épaisseurs d'isolant empiler</b> pour atteindre l'épaisseur dessinée, puis prépare la <b>commande</b> (colis, palettes, fixations, prix).</p><p>3 étapes, 1 minute.</p>`],
   ["1. Trouver la combinaison", `<ol><li>Choisis le <b>produit</b> (ou 2 produits à mélanger).</li><li>Tape l'<b>épaisseur cible</b> et la tolérance.</li><li>Les combinaisons s'affichent, la <b>recommandée</b> en vert. L'onglet « Épaisseur la plus proche » dit ce qui est réalisable autour de ta cote.</li></ol>`],
   ["2. Remplir la commande", `<ol><li>Saisis la <b>surface</b> (un calcul est accepté), la <b>façade</b> et l'<b>étage</b>.</li><li>Touche <b>« + Commande »</b> sur la combinaison choisie.</li><li>Recommence pour chaque zone : façade et étage restent remplis.</li></ol><p>Touche une zone pour la corriger.</p>`],
-  ["3. Régler et envoyer", `<ul><li><b>Réglages</b> : chute, fixations, livraison en plusieurs fois.</li><li><b>Exports</b> : copie pour Excel (au fil de la tâche), récap, <b>bon de commande PDF</b> classé par façade et étage, texte pour mail.</li><li><b>Sauvegarde</b> régulièrement (en bas) : tes données ne vivent que dans ce navigateur.</li></ul><p>Les <b>?</b> à côté des réglages expliquent chaque option. Ce guide reste accessible avec le bouton « ? Guide ».</p>`]
+  ["3. Régler et envoyer", `<ul><li><b>Réglages</b> : chute, fixations, livraison en plusieurs fois.</li><li><b>Exports</b> : copie pour Excel (au fil de la tâche), récap, <b>bon de commande PDF</b> classé par façade et étage, texte pour mail.</li><li><b>Sauvegarde</b> régulièrement (en bas) : tes commandes ne vivent que dans ce navigateur (le catalogue, lui, est commun à l'équipe).</li></ul><p>Les <b>?</b> à côté des réglages expliquent chaque option. Ce guide reste accessible avec le bouton « ? Guide ».</p>`]
 ];
 
 async function showGuide() {
@@ -1597,7 +1597,7 @@ $("guideBtn").addEventListener("click", showGuide);
 $("aboutBtn").addEventListener("click", () => openModal({
   title: "À propos",
   html: `<div class="about-head"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#D4A20B"/><g transform="translate(4.56 4.56) scale(.62)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></g></svg>
-         <div><b>Strate</b><span class="hint">Version 15.38</span></div></div>
+         <div><b>Strate</b><span class="hint">Version 15.39</span></div></div>
          <p>Conçu et développé par Hugo N.<br>Imaginé par Hugo A.</p>
          <p class="hint">Combinaisons d'épaisseurs d'isolation, commande par façade et par étage, fixations et bon de commande PDF.</p>
          <p class="hint">Dernière mise à jour : 24 décembre 2026</p>`,
@@ -1665,7 +1665,7 @@ function renderBackupHint() {
   renderBackupReminder();
   const n = state.orders.reduce((s, o) => s + o.lines.length, 0);
   const last = state.lastBackup ? `Dernière sauvegarde : ${frDate(state.lastBackup)}.` : "Aucune sauvegarde pour l'instant.";
-  $("backupHint").textContent = `${last} Tes données (${state.products.length} produit${state.products.length > 1 ? "s" : ""}, ${state.orders.length} commande${state.orders.length > 1 ? "s" : ""}, ${n} zone${n > 1 ? "s" : ""}) ne vivent que dans ce navigateur : sauvegarde-les dans un fichier de temps en temps.`;
+  $("backupHint").textContent = `${last} Tes commandes (${state.orders.length} au total, ${n} zone${n > 1 ? "s" : ""}) ne vivent que dans ce navigateur : sauvegarde-les dans un fichier de temps en temps.`;
 }
 
 $("backupBtn").addEventListener("click", async () => {
