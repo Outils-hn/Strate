@@ -4,6 +4,10 @@ Les versions anciennes n'ont pas de date : elles viennent du journal tenu jusqu'
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil.
 
+## 15.40 — 24 décembre 2026
+
+- Nouveauté : en haut à droite, les boutons sont dans le même ordre partout (Rechercher, ton nom, Se déconnecter, thème), et l'icône du thème montre celui que tu obtiens en cliquant.
+
 ## 15.39 — 24 décembre 2026
 
 - Nouveauté : le texte de la sauvegarde ne parle plus que de tes commandes : le catalogue, lui, est commun à l'équipe.
