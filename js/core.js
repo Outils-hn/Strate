@@ -284,9 +284,10 @@
   // ===== Commande =====
   // Surface : accepte un nombre ou un petit calcul (12,5*3,2 + 4*2,5 - 1,2*1,4)
   // pour additionner les panneaux d'une facade et retirer les ouvertures.
+  // L'apostrophe suisse des milliers est acceptee (1'250), seulement devant 3 chiffres.
   // On n'autorise que chiffres, operateurs et parentheses avant d'evaluer.
   function evalSurface(raw) {
-    const s = String(raw || "").trim().replace(/,/g, ".").replace(/[x×]/gi, "*").replace(/\s+/g, "");
+    const s = String(raw || "").trim().replace(/(\d)['\u2019\u2018](?=\d{3}(?!\d))/g, "$1").replace(/,/g, ".").replace(/[x×]/gi, "*").replace(/\s+/g, "");
     if (!s) return null;
     if (!/^[\d.+\-*/()]+$/.test(s)) return NaN;
     try {

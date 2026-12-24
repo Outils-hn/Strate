@@ -55,6 +55,11 @@ test("surface : nombre simple ou calcul", () => {
   assert.equal(c.evalSurface("42,5"), 42.5);
   assert.equal(c.evalSurface("12,5*3,2 + 4x2 - 1,2*1,4"), 46.32);
   assert.equal(c.evalSurface(""), null);
+  // apostrophe suisse des milliers (droite ou courbe), seulement devant 3 chiffres
+  assert.equal(c.evalSurface("1'250"), 1250);
+  assert.equal(c.evalSurface("1’250,5 + 10"), 1260.5);
+  assert.equal(c.evalSurface("1'250'000"), 1250000);
+  assert.ok(Number.isNaN(c.evalSurface("1'25")));
   assert.ok(Number.isNaN(c.evalSurface("abc")));
   // securite : rien d'autre que des chiffres et des operateurs n'est execute
   assert.ok(Number.isNaN(c.evalSurface("alert(1)")));
